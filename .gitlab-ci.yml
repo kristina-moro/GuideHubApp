@@ -1,0 +1,32 @@
+stages:
+  - build
+  - deploy
+variables: 
+  DOCKER_HOST: tcp://docker:2375 
+  DOCKER_TLS_CERTDIR: ""
+  KUBE_CONTEXT: "local-kube-context"
+
+build:
+    image: docker:latest
+    stage: build
+    services:
+      - name: docker:dind
+        command: [ "--insecure-registry=registry.local" ]
+        variables:
+          HEALTHCHECK_TCP_PORT: "2375"
+    script:
+      - docker build -t registry.local/root/guide-hub:latest .
+      - docker login -u x -p x registry.local
+      - docker push registry.local/root/guide-hub
+      
+deploy:
+  stage: deploy
+  image: bitnami/kubectl:latest
+  script:
+    - kubectl rollout restart deployment guide-hub-deployment -n default
+  environment:
+    name: production
+    kubernetes:
+      namespace: default
+  only:
+    - main

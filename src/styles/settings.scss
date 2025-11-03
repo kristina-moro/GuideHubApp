@@ -1,0 +1,42 @@
+/**
+ * src/styles/settings.scss
+ *
+ * Configures SASS variables and Vuetify overwrites
+ */
+
+// https://vuetifyjs.com/features/sass-variables/`
+// @use 'vuetify/settings' with (
+//   $color-pack: false
+// );
+
+$mobile-screen-max-width: 800px !default;
+
+@mixin mobile {
+
+    @media (max-width: #{$mobile-screen-max-width}),
+    (pointer: coarse) {
+        @content
+    }
+};
+
+@mixin mobile-max-width($min-width) {
+
+    @media (max-width: #{$min-width}),
+    (pointer: coarse) {
+        @content
+    }
+};
+
+@mixin max-width {
+
+    @media (max-width: #{$mobile-screen-max-width}) {
+        @content
+    }
+};
+
+@mixin max-width-to($min-width) {
+
+    @media (max-width: #{$min-width}) {
+        @content
+    }
+};

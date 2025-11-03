@@ -1,0 +1,61 @@
+@use 'vuetify' with ($utilities: false,
+    $body-font-family: LTSuperior,
+);
+
+@font-face {
+    font-family: LTSuperior;
+    src: url('../assets/fonts/LTSuperior-Regular.otf') format('opentype');
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: LTSuperior;
+    src: url('../assets/fonts/LTSuperior-Bold.otf') format('opentype');
+    font-weight: 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: LTSuperior;
+    src: url('../assets/fonts/LTSuperior-Medium.otf') format('opentype');
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: LTSuperior;
+    src: url('../assets/fonts/LTSuperior-Semibold.otf') format('opentype');
+    font-weight: 600;
+    font-display: swap;
+}
+
+$primary_gradient_start: #D33753;
+$primary_gradient_middle: #D13660;
+$primary_gradient_end: #C72D65;
+
+.bg-primary {
+    background: radial-gradient(103.95% 1413.54% at -3.95% 100%, $primary_gradient_start 0%, $primary_gradient_middle 52.83%, $primary_gradient_end 100%) !important;
+}
+
+.text-primary {
+    background: radial-gradient(103.95% 1413.54% at -3.95% 100%,
+        $primary_gradient_start 0%,
+        $primary_gradient_middle 52.83%,
+        $primary_gradient_end 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    color: transparent !important;
+}
+
+.color-primary {
+    background: radial-gradient(103.95% 1413.54% at -3.95% 100%,
+        $primary_gradient_start 0%,
+        $primary_gradient_middle 52.83%,
+        $primary_gradient_end 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    color: transparent !important;
+}
